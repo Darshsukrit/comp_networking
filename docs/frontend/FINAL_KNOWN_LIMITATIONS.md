@@ -1,0 +1,7 @@
+# VLANWeaver — Final Known Limitations
+
+1. **Recorded-Event Trace Playback (DOCUMENTED LIMITATION):** `VLANWeaverBackend.process_packet()` executes synchronously end-to-end. Guided Simulation and `SimulationPanel` provide **Trace Playback** (`Play`, `Pause`, `Step Forward`, `Step Back`, `Reset`) over the recorded `PacketResult.processing_trace`, not mid-packet backend execution pausing.
+2. **BackendAdapter `NetworkConfig` Re-Sync (DOCUMENTED LIMITATION):** Because `VLANWeaverBackend` has no `remove_*` or `update_*` facade methods, `BackendAdapter` edits `NetworkConfig` in memory (with validation/rollback) and re-synchronizes via `initialize_simulation()` → `config_to_topology()` → `load_topology()` → `validate_topology()`. Safe and consistent, but resets transient simulation state on topology edits.
+3. **External Wireshark GUI Verification (NOT VERIFIED):** PCAP files are verified via `verify_pcap_structure()` and Scapy `rdpcap()`. External Wireshark GUI launch was not executed in this environment.
+4. **PCAP Capture Point Semantics (DOCUMENTED LIMITATION):** `PCAPEngine.capture_from_result(capture_point="egress")` in the backend exports `result.frame` (the source access-port frame). Tagged `0x8100` PCAP export is verified in backend `tests/test_pcap.py`.
+5. **Layer 2 Scope Only (DOCUMENTED LIMITATION):** Layer 3 inter-VLAN routing, gateways, native VLANs, PCAP re-import, and browser/web UI are out of scope.
